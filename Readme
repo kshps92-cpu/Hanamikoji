@@ -1,0 +1,12 @@
+Readme
+
+Card colors:        Red,    Orange,     Purple,     Yellow, Blue,   Green,  Pink
+Card values:        2,      2,          2,          3,      3,      4,      5
+Number of cards:    2,      2,          2,          3,      3,      4,      5
+Total number of cards:                  21
+Cards dealt in the beginning:           6
+Win conditions:
+    -4 Geishas
+    -11 points
+    -In the case of a tie, 11 points takes it. 
+
