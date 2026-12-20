@@ -1,12 +1,47 @@
 Readme
 
 Card colors:        Red,    Orange,     Purple,     Yellow, Blue,   Green,  Pink
+
 Card values:        2,      2,          2,          3,      3,      4,      5
+
 Number of cards:    2,      2,          2,          3,      3,      4,      5
+
 Total number of cards:                  21
-Cards dealt in the beginning:           6
+
+Cards dealt in the beginning: 6
+
+Number of cards discarded prior to dealing: 1
+
 Win conditions:
     -4 Geishas
     -11 points
     -In the case of a tie, 11 points takes it. 
+
+Action order:
+    -Draw 1 card
+    -Use 1 action card
+
+Action cards:
+    -Secret
+        -Choose 1 card from hand, and place it face-down.
+        -Revealed later and used for scoring.
+
+    -Trade-Off
+        -Choose 2 cards from hand, and place them face-down.
+        -Not be used for scoring.
+
+    -Gift
+        -Choose 3 cards from my hand, and place them face-up.
+        -Opponent chooses 1 card, and places it on the corresponding Geisha.
+        -User chooses 2 cards, and places them on the corresponding Geishas.
+
+    -Competition
+        -Choose 4 cards from my hand, and place them face-up. 
+        -User divdes them into 2 sets, with each containing 2 cards. 
+        -Opponent chooses 1 set, and places the cards on the corresponding Geishas.
+        -User chooses 1 set, and places the cards on the corresponding Geishas.
+
+Geisha Markers:
+    -After a round, if a user wins over a Geisha, the marker is moved towards the user.
+    -If there is a need for an extra round, the marker stays in the same position as it was in the previous round.
 
