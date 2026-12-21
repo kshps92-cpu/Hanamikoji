@@ -1,7 +1,8 @@
-import random
+x = 100
+y = 200
 
-cars = ['Murcielago', 'Corvette', 'Mustang', '350Z', 'Elantra', 'Matiz', 'Stinger']
 
-random.shuffle(cars)
+z = int(input('input now!'))
 
-print(cars)
+if x <= z <= y:
+    print('True')

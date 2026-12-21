@@ -1,6 +1,9 @@
 from color import RED, ORANGE, PURPLE, YELLOW, BLUE, GREEN, PINK
 from player import PLAYERS
+from card import Card
 import random
+
+
 
 class Deck:
 
@@ -21,6 +24,8 @@ class Deck:
             for i in range(6):
                 players[x].hand.append(self.cards.pop())
 
+    def draw_card(self, player):
+        player.hand.append(self.cards.pop())
 
 deck = Deck()
 
@@ -32,6 +37,3 @@ deck.put_card_in_deck(BLUE)
 deck.put_card_in_deck(GREEN)
 deck.put_card_in_deck(PINK)
 
-print(deck.cards)
-
-deck.deal_to_players(PLAYERS)

@@ -1,7 +1,10 @@
+from color import RED, YELLOW, PURPLE, ORANGE, BLUE, GREEN, PINK
+
 class Geisha:
 
     def __init__(self, color):
         self.color = color
+        self.field = []
 
     def __repr__(self):
         return f'Geisha(self.color.color)'
@@ -14,3 +17,9 @@ ORANGE_GEISHA = Geisha(ORANGE)
 BLUE_GEISHA = Geisha(BLUE)
 GREEN_GEISHA = Geisha(GREEN)
 PINK_GEISHA = Geisha(PINK)
+
+
+
+
+
+print(RED_GEISHA.color)
