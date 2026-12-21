@@ -3,7 +3,9 @@ class Player:
     def __init__(self, number):
         self.number = number
         self.hand = []
-        self.facedown = []
+        self.secret = []
+        self.tradeoff = []
+        self.used_action = []
 
     def __repr__(self):
         return f'Player {self.number}'

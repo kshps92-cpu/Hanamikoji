@@ -4,7 +4,8 @@ class Geisha:
 
     def __init__(self, color):
         self.color = color
-        self.field = []
+        self.player_one_field = []
+        self.player_two_field = []
 
     def __repr__(self):
         return f'Geisha(self.color.color)'
