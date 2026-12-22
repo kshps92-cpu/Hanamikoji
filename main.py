@@ -5,35 +5,31 @@ print('Welcome to Hanamikoji!')
 
 deck.deal_to_players(PLAYERS)
 
-player_one_secret = [] #one card face down
-
-player_one_trade_off = [] #two cards discarded
-
-player_one_gift_to_player_two = [] #two cards to opponent
-player_one_gift_to_self = [] #one card to self
-
-player_one_competetion_set_one = [] #set one, two cards
-player_one_competetion_set_two = [] #set two, two cards
+game_running = True
 
 turn = 1
-game_running = True
+action_completed = False
 
 current_player = PLAYER_ONE
 
-while turn < 9 and game_running == True:
+while turn < 9 and game_running is True:
 
     print(f'Turn {turn}')
-
-    deck.draw_card(current_player)
     action_completed = False
-    
-    while not action_completed:    
+    deck.draw_card(current_player)
+
+    while not action_completed:
+
+        print(f'ACTION: {action_completed}')
+        
+
         print(f"{current_player}'s turn")
         print(f"Current player's hand: {current_player.hand}")
         command = input(f'{current_player}, choose action >')
 
         if command in current_player.used_action:
             print('Action has been used!')
+            correct_action = False
 
         elif command == '1':
             print('Secret')
@@ -47,7 +43,7 @@ while turn < 9 and game_running == True:
                     print(current_player.hand)
 
                     action_completed = True
-                    current_player.used_action = '1'
+                    current_player.used_action.append('1')
                     turn += 1
 
                     if current_player == PLAYER_ONE:
@@ -65,37 +61,44 @@ while turn < 9 and game_running == True:
         elif command == '2':
             print('Trade-off')
             print(f"Current player's hand: {current_player.hand}")
-            
-            try:
-                tradeoff_card = int(input(f'{current_player}, choose a card you want discard by choosing a number between 1 and {len(current_player.hand)} >'))
-                if 1 <= tradeoff_card <= len(current_player.hand):
-                    current_player.tradeoff.append(current_player.hand.pop(tradeoff_card - 1))
-                    tradeoff_card = int(input(f'{current_player}, choose another card you want discard by choosing a number between 1 and {len(current_player.hand)} >'))
-                    print(f"Current player's hand: {current_player.hand}")
 
+            cards_selected = 0 
+
+            while cards_selected < 2:
+
+                try:
+                    print(f'Cards selected: {cards_selected}')
+                    tradeoff_card = int(input(f'{current_player}, choose a card you want discard by choosing a number between 1 and {len(current_player.hand)} >'))
+                    
+                    
                     if 1 <= tradeoff_card <= len(current_player.hand):
                         current_player.tradeoff.append(current_player.hand.pop(tradeoff_card - 1))
-
-                        action_completed = True
-                        current_player.used_action = '2'
-                        turn += 1
                         
-                        print(f"({current_player}'s tradeoff cards: {current_player.tradeoff})")
-                        print(current_player.hand)
+                        cards_selected += 1
 
-                        if current_player == PLAYER_ONE:
-                            current_player = PLAYER_TWO
-                        else:
-                            current_player = PLAYER_ONE
-
+                        print(f'Cards selected: {cards_selected}')
+                        print(f"Current player's hand: {current_player.hand}")
+                    
                     else:
                         print(f'Input must be between 1 and {len(current_player.hand)}')
-                    
-                else:
-                    print(f'Input must be between 1 and {len(current_player.hand)}')
                 
-            except ValueError:
-                print('Input must be a positive integer!')
+                except ValueError:
+                    print('Input must be a positive integer!')
+
+            print(f'Cards selected: {cards_selected}')
+                         
+            turn += 1
+            action_completed = True
+                    
+            print(f"({current_player}'s tradeoff cards: {current_player.tradeoff})")
+            print(current_player.hand)
+            current_player.used_action.append('2')
+
+            if current_player == PLAYER_ONE:
+                current_player = PLAYER_TWO
+                                
+            else:
+                current_player = PLAYER_ONE
 
         elif command == '3':
             print('Gift')
