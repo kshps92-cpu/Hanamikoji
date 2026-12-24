@@ -1,5 +1,7 @@
 from player import PLAYER_ONE, PLAYER_TWO, PLAYERS
 from deck import deck
+from geisha import Geisha, RED_GEISHA, YELLOW_GEISHA, PURPLE_GEISHA, ORANGE_GEISHA, BLUE_GEISHA, GREEN_GEISHA, PINK_GEISHA, GEISHAS
+
 
 print('Welcome to Hanamikoji!')
 
@@ -11,6 +13,7 @@ turn = 1
 action_completed = False
 
 current_player = PLAYER_ONE
+other_player = PLAYER_TWO
 
 while turn < 9 and game_running is True:
 
@@ -44,12 +47,6 @@ while turn < 9 and game_running is True:
 
                     action_completed = True
                     current_player.used_action.append('1')
-                    turn += 1
-
-                    if current_player == PLAYER_ONE:
-                        current_player = PLAYER_TWO
-                    else:
-                        current_player = PLAYER_ONE
 
                 else:
                     print(f'Input must be between 1 and {len(current_player.hand)}')
@@ -68,7 +65,7 @@ while turn < 9 and game_running is True:
 
                 try:
                     print(f'Cards selected: {cards_selected}')
-                    tradeoff_card = int(input(f'{current_player}, choose a card you want discard by choosing a number between 1 and {len(current_player.hand)} >'))
+                    tradeoff_card = int(input(f'{current_player}, choose a card you want to discard by choosing a number between 1 and {len(current_player.hand)} >'))
                     
                     
                     if 1 <= tradeoff_card <= len(current_player.hand):
@@ -87,22 +84,62 @@ while turn < 9 and game_running is True:
 
             print(f'Cards selected: {cards_selected}')
                          
-            turn += 1
             action_completed = True
                     
             print(f"({current_player}'s tradeoff cards: {current_player.tradeoff})")
             print(current_player.hand)
             current_player.used_action.append('2')
 
-            if current_player == PLAYER_ONE:
-                current_player = PLAYER_TWO
-                                
-            else:
-                current_player = PLAYER_ONE
-
         elif command == '3':
             print('Gift')
             print(f"Current player's hand: {current_player.hand}")
+
+            gift_cards_selected = 0
+            gift_list = []
+      
+            while gift_cards_selected < 3:
+
+                try:
+                    gift_card = int(input(f'{current_player}, choose a card by choosing a number between 1 and {len(current_player.hand)} >'))
+                    
+                    if 1 <= gift_card <= len(current_player.hand):
+
+                        gift_list.append(current_player.hand.pop(gift_card-1))
+                        gift_cards_selected += 1
+                        print(f"Current player's hand: {current_player.hand}")
+                    
+                    else:
+                        print(f'Input must be between 1 and {len(current_player.hand)}')
+                
+                except ValueError:
+                    print('Input must be a positive integer!')    
+
+            print(gift_list)
+
+            gift_cards_selected = 0
+
+            while gift_cards_selected < 1:
+
+                try:
+                    gift_card = int(input(f'{other_player}, choose a card by choosing a number between 1 and {len(gift_list)} >'))
+                    
+                    if 1 <= gift_card <= len(gift_list):
+                        GEISHAS[gift_list[gift_card-1].color].fields[other_player].append(gift_list.pop(gift_card - 1))
+                        gift_cards_selected += 1
+                    
+                    else:
+                        print(f'Input must be between 1 and {len(gift_list)}')
+                
+                except ValueError:
+                    print('Input must be a positive integer!')
+
+            for card in gift_list:
+                GEISHAS[card.color].fields[current_player].append(card)
+
+            action_completed = True
+
+            print(current_player.hand)
+            current_player.used_action.append('3')
 
         elif command == '4': #competition
             print('Competition!')
@@ -113,5 +150,9 @@ while turn < 9 and game_running is True:
             game_running = False
             break
 
-    if game_running == False:
+    current_player, other_player = other_player, current_player
+    turn += 1
+    
+    if not game_running:
         break
+
