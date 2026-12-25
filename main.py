@@ -15,20 +15,21 @@ action_completed = False
 current_player = PLAYER_ONE
 other_player = PLAYER_TWO
 
+
+
 while turn < 9 and game_running is True:
 
+    #clear screen
     print(f'Turn {turn}')
     action_completed = False
     deck.draw_card(current_player)
 
     while not action_completed:
 
-        print(f'ACTION: {action_completed}')
-        
-
         print(f"{current_player}'s turn")
         print(f"Current player's hand: {current_player.hand}")
-        command = input(f'{current_player}, choose action >')
+        command = input(f'{current_player}, choose an action >')
+        #clearing mechanism
 
         if command in current_player.used_action:
             print('Action has been used!')
@@ -51,7 +52,6 @@ while turn < 9 and game_running is True:
                 else:
                     print(f'Input must be between 1 and {len(current_player.hand)}')
 
-            
             except ValueError:
                 print('Input must be a positive integer!')
 
@@ -114,12 +114,12 @@ while turn < 9 and game_running is True:
                 except ValueError:
                     print('Input must be a positive integer!')    
 
-            print(gift_list)
+            #insert clearing mechanism
 
+            print(gift_list)
             gift_cards_selected = 0
 
             while gift_cards_selected < 1:
-
                 try:
                     gift_card = int(input(f'{other_player}, choose a card by choosing a number between 1 and {len(gift_list)} >'))
                     
@@ -137,14 +137,100 @@ while turn < 9 and game_running is True:
                 GEISHAS[card.color].fields[current_player].append(card)
 
             action_completed = True
-
             print(current_player.hand)
             current_player.used_action.append('3')
 
         elif command == '4': #competition
             print('Competition!')
             print(f"Current player's hand: {current_player.hand}")
+            
+            cards_selected = 0
+            competition_list_one = []
+      
+            while cards_selected < 2:
+                try:
+                    competition_card = int(input(f'{current_player}, choose a card for the first set of two cards by choosing a number between 1 and {len(current_player.hand)} >'))
+                    
+                    if 1 <= competition_card <= len(current_player.hand):
 
+                        competition_list_one.append(current_player.hand.pop(competition_card-1))
+                        cards_selected += 1
+                        print(f"Current player's hand: {current_player.hand}")
+                    
+                    else:
+                        print(f'Input must be between 1 and {len(current_player.hand)}')
+                
+                except ValueError:
+                    print('Input must be a positive integer!')    
+
+            #insert clearing mechanism
+
+            print(f'List one: {competition_list_one}')
+            cards_selected = 0
+            competition_list_two = []
+
+            while cards_selected < 2:
+                try:
+                   
+                    competition_card = (input(f'{current_player}, choose a card for the second set of two cards by choosing a number between 1 and {len(current_player.hand)} >'))
+                    
+                    if 1 <= int(competition_card) <= len(current_player.hand):
+
+                        competition_list_two.append(current_player.hand.pop(int(competition_card)-1))
+                        cards_selected += 1
+                        print(f"Current player's hand: {current_player.hand}")
+                        
+                    else:
+                        print(f'Input must be between 1 and {len(current_player.hand)}')
+                
+                except ValueError:
+                    print('Input must be a positive integer!')    
+
+            print(f'List two: {competition_list_two}')          
+
+            #insert clearing mechanism
+            competition_list_selected = 0
+
+            while competition_list_selected < 1:
+                print(f'List one: {competition_list_one}')
+                print(f'List two: {competition_list_two}')
+
+                try:
+                    
+                    choice = (input(f'{other_player}, choose the set of cards you want by choosing a number between 1 and 2 >'))
+                    
+                    if int(choice) == 1:
+                        for card in competition_list_one:
+                            GEISHAS[card.color].fields[other_player].append(card)
+                            
+                        for card in competition_list_two:
+                            GEISHAS[card.color].fields[current_player].append(card)    
+                        competition_list_selected += 1
+
+                    elif int(choice) == 2:
+                        for card in competition_list_one:
+                            GEISHAS[card.color].fields[current_player].append(card)
+                            
+                        for card in competition_list_two:
+                            GEISHAS[card.color].fields[other_player].append(card)    
+                        competition_list_selected += 1 
+                    
+                    else:
+                        print(f'Input must be either 1 or 2!')
+                
+                except ValueError:
+                    print('Input must be a positive integer!')
+
+            action_completed = True
+
+            print(current_player.hand)
+            current_player.used_action.append('4')
+
+        elif command.lower() == 'field':
+            for color in GEISHAS:
+                for player in GEISHAS[color].fields:
+                    print(f'{color} : {player} : {GEISHAS[color].fields[player]}')
+        
         elif command.lower() == 'quit':
             print('Player has quit the game.')
             game_running = False
@@ -156,3 +242,12 @@ while turn < 9 and game_running is True:
     if not game_running:
         break
 
+if len(current_player.used_action) + len(other_player.used_action) == 8:
+    print('All actions used up! Time for end-phase!')
+
+    GEISHAS[current_player.secret[0].color].fields[current_player].append(current_player.secret.pop())
+    GEISHAS[other_player.secret[0].color].fields[other_player].append(other_player.secret.pop())
+
+    for color in GEISHAS:
+        for player in GEISHAS[color].fields:
+            print(f'{color} : {player} : {GEISHAS[color].fields[player]}')
