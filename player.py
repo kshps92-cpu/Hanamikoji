@@ -6,6 +6,8 @@ class Player:
         self.secret = []
         self.tradeoff = []
         self.used_action = []
+        self.points = None
+        self.cards_won = None
 
     def __repr__(self):
         return f'Player {self.number}'

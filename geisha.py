@@ -6,6 +6,7 @@ class Geisha:
     def __init__(self, color):
         self.color = color
         self.fields = { PLAYER_ONE: [], PLAYER_TWO: [] }
+        self.marker = None
 
     def __repr__(self):
         return f'Geisha(self.color.color)'

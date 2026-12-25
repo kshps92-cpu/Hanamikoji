@@ -1,6 +1,6 @@
 from player import PLAYER_ONE, PLAYER_TWO, PLAYERS
 from deck import deck
-from geisha import Geisha, RED_GEISHA, YELLOW_GEISHA, PURPLE_GEISHA, ORANGE_GEISHA, BLUE_GEISHA, GREEN_GEISHA, PINK_GEISHA, GEISHAS
+from geisha import GEISHAS
 
 
 print('Welcome to Hanamikoji!')
@@ -251,3 +251,14 @@ if len(current_player.used_action) + len(other_player.used_action) == 8:
     for color in GEISHAS:
         for player in GEISHAS[color].fields:
             print(f'{color} : {player} : {GEISHAS[color].fields[player]}')
+
+
+    for geisha in GEISHAS.values():
+        player_one_count = len(geisha.fields[PLAYER_ONE])
+        player_two_count = len(geisha.fields[PLAYER_TWO])
+
+        if player_one_count > player_two_count:
+            geisha.marker = PLAYER_ONE
+
+        elif player_one_count < player_two_count:
+            geisha.marker = PLAYER_TWO
