@@ -9,7 +9,7 @@ class Geisha:
         self.marker = None
 
     def __repr__(self):
-        return f'Geisha(self.color.color)'
+        return f'{self.color.color} Geisha'
 
 
 RED_GEISHA = Geisha(RED)
@@ -22,10 +22,12 @@ PINK_GEISHA = Geisha(PINK)
 
 GEISHAS = {
     RED: Geisha(RED), 
+    YELLOW: Geisha(YELLOW),
+    PURPLE: Geisha(PURPLE),
+    ORANGE: Geisha(ORANGE),
     BLUE: Geisha(BLUE),
     GREEN: Geisha(GREEN),
-    YELLOW: Geisha(YELLOW),
-    ORANGE: Geisha(ORANGE),
-    PURPLE: Geisha(PURPLE),
     PINK: Geisha(PINK)
 }
+
+

@@ -1,62 +1,63 @@
 from player import PLAYER_ONE, PLAYER_TWO, PLAYERS
 from deck import deck
 from geisha import GEISHAS
+from functions import display_board, screen_clear, display_hand, secret
+
+def display_used_actions():
+    print(f"{current_player}'s used actions: {current_player.used_action}")
+    print(f"{other_player}'s used actions: {other_player.used_action}")
 
 
-print('Welcome to Hanamikoji!')
 
-deck.deal_to_players(PLAYERS)
+print('Welcome to Hanamikoji!\n')
 
-game_running = True
+print('Action Command list\n')
+print('1: Secret - Hide one card. Reveal and place it on your side at the end of the round.')
+print('2: Trade-off - Discard two cards. They are removed from play for this round.')
+print('3: Gift - Offer three cards. Your opponent chooses one; you keep the other two. All three are placed on the appropriate Geisha fields.')
+print('4: Competition - Offer two pairs of cards. Your opponent chooses one pair; you receive the other. All four cards are placed on the appropriate Geisha fields.\n')
 
-turn = 1
-action_completed = False
+confirmed_player_one = input('Player one, press ENTER once you have understood the rules.')
+confirmed_player_two = input('Player two, press ENTER once you have understood the rules.')
+
+screen_clear()
 
 current_player = PLAYER_ONE
 other_player = PLAYER_TWO
 
+deck.deal_to_players(PLAYERS)
+
+game_running = True
+turn = 1
+action_completed = False
+winner_decided = False
 
 
-while turn < 9 and game_running is True:
+while turn < 9 and game_running is True and winner_decided is False:
 
-    #clear screen
-    print(f'Turn {turn}')
     action_completed = False
     deck.draw_card(current_player)
 
     while not action_completed:
 
-        print(f"{current_player}'s turn")
-        print(f"Current player's hand: {current_player.hand}")
-        command = input(f'{current_player}, choose an action >')
-        #clearing mechanism
+        display_board()
+        display_used_actions()
+        
+        command = input(f'{current_player}, choose an action (Turn {turn}) >')
+
+        screen_clear()
 
         if command in current_player.used_action:
             print('Action has been used!')
             correct_action = False
 
         elif command == '1':
-            print('Secret')
-            print(f"Current player's hand: {current_player.hand}")
-    
-            try:
-                secret_card = int(input(f'{current_player}, choose a card you want to set aside by choosing a number between 1 and {len(current_player.hand)} >'))
-                if 1 <= secret_card <= len(current_player.hand):
-                    current_player.secret.append(current_player.hand.pop(secret_card-1))
-                    print(f"({current_player}'s secret card: {current_player.secret})")
-                    print(current_player.hand)
+            action_completed = secret(current_player)
 
-                    action_completed = True
-                    current_player.used_action.append('1')
-
-                else:
-                    print(f'Input must be between 1 and {len(current_player.hand)}')
-
-            except ValueError:
-                print('Input must be a positive integer!')
 
         elif command == '2':
             print('Trade-off')
+            display_board()
             print(f"Current player's hand: {current_player.hand}")
 
             cards_selected = 0 
@@ -92,6 +93,7 @@ while turn < 9 and game_running is True:
 
         elif command == '3':
             print('Gift')
+            display_board()
             print(f"Current player's hand: {current_player.hand}")
 
             gift_cards_selected = 0
@@ -114,7 +116,8 @@ while turn < 9 and game_running is True:
                 except ValueError:
                     print('Input must be a positive integer!')    
 
-            #insert clearing mechanism
+            clear_screen()
+            display_board()
 
             print(gift_list)
             gift_cards_selected = 0
@@ -142,6 +145,7 @@ while turn < 9 and game_running is True:
 
         elif command == '4': #competition
             print('Competition!')
+            clear_screen()
             print(f"Current player's hand: {current_player.hand}")
             
             cards_selected = 0
@@ -149,13 +153,19 @@ while turn < 9 and game_running is True:
       
             while cards_selected < 2:
                 try:
+                    #clear_screen()
+                    display_board()
+                    print(f"Current player's hand: {current_player.hand}")
                     competition_card = int(input(f'{current_player}, choose a card for the first set of two cards by choosing a number between 1 and {len(current_player.hand)} >'))
                     
                     if 1 <= competition_card <= len(current_player.hand):
 
                         competition_list_one.append(current_player.hand.pop(competition_card-1))
                         cards_selected += 1
+                        clear_screen()
                         print(f"Current player's hand: {current_player.hand}")
+                        print(f'Set one: {competition_list_one}')
+                        
                     
                     else:
                         print(f'Input must be between 1 and {len(current_player.hand)}')
@@ -163,9 +173,10 @@ while turn < 9 and game_running is True:
                 except ValueError:
                     print('Input must be a positive integer!')    
 
-            #insert clearing mechanism
+            clear_screen()
+            display_board()
 
-            print(f'List one: {competition_list_one}')
+            print(f'Set one: {competition_list_one}')
             cards_selected = 0
             competition_list_two = []
 
@@ -184,16 +195,15 @@ while turn < 9 and game_running is True:
                         print(f'Input must be between 1 and {len(current_player.hand)}')
                 
                 except ValueError:
-                    print('Input must be a positive integer!')    
+                    print('Input must be a positive integer!')          
 
-            print(f'List two: {competition_list_two}')          
-
-            #insert clearing mechanism
+            clear_screen()
+            display_board()
             competition_list_selected = 0
 
             while competition_list_selected < 1:
-                print(f'List one: {competition_list_one}')
-                print(f'List two: {competition_list_two}')
+                print(f'Set one: {competition_list_one}')
+                print(f'Set two: {competition_list_two}')
 
                 try:
                     
@@ -242,23 +252,31 @@ while turn < 9 and game_running is True:
     if not game_running:
         break
 
-if len(current_player.used_action) + len(other_player.used_action) == 8:
-    print('All actions used up! Time for end-phase!')
+    if len(current_player.used_action) + len(other_player.used_action) == 8:
+        print('All actions used up! Time for end-phase!')
 
-    GEISHAS[current_player.secret[0].color].fields[current_player].append(current_player.secret.pop())
-    GEISHAS[other_player.secret[0].color].fields[other_player].append(other_player.secret.pop())
-
-    for color in GEISHAS:
-        for player in GEISHAS[color].fields:
-            print(f'{color} : {player} : {GEISHAS[color].fields[player]}')
+        GEISHAS[current_player.secret[0].color].fields[current_player].append(current_player.secret.pop())
+        GEISHAS[other_player.secret[0].color].fields[other_player].append(other_player.secret.pop())
 
 
-    for geisha in GEISHAS.values():
-        player_one_count = len(geisha.fields[PLAYER_ONE])
-        player_two_count = len(geisha.fields[PLAYER_TWO])
+        #key display logic
+        for geisha in GEISHAS.values():
+            print(f'Player One: {len(geisha.fields[PLAYER_ONE])} | {geisha!r} | Player Two: {(len(geisha.fields[PLAYER_TWO]))}')
 
-        if player_one_count > player_two_count:
-            geisha.marker = PLAYER_ONE
+        for geisha in GEISHAS.values():
+            player_one_count = len(geisha.fields[PLAYER_ONE])
+            player_two_count = len(geisha.fields[PLAYER_TWO])
 
-        elif player_one_count < player_two_count:
-            geisha.marker = PLAYER_TWO
+            if player_one_count > player_two_count:
+                geisha.marker = PLAYER_ONE
+
+            elif player_one_count < player_two_count:
+                geisha.marker = PLAYER_TWO
+
+        for geisha in GEISHAS.values():
+            print(f'{geisha!r} owned by: {geisha.marker}')
+
+    
+
+
+    
