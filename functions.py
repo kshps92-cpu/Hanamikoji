@@ -69,13 +69,9 @@ def trade_off(current_player):
                     return True  
             else:
                 print(f'Input must be between 1 and {len(current_player.hand)}')
-                return False
                 
         except ValueError:
             print('Input must be a positive integer!')
-            return False
-        
-    print(f'Cards selected: {cards_selected}')
 
 def display_tradeoff_cards(current_player):
     print(f"{current_player}'s trade-off cards: {current_player.tradeoff}")
@@ -117,7 +113,6 @@ def gift(current_player, other_player):
                 gift_cards_selected += 1
 
                 if gift_cards_selected == 1:
-                    display_hand(current_player)
                     current_player.used_action.append('3')
                     for card in gift_list:
                         GEISHAS[card.color].fields[current_player].append(card)
@@ -125,11 +120,9 @@ def gift(current_player, other_player):
                     
             else:
                 print(f'Input must be between 1 and {len(gift_list)}')
-                return False
                 
         except ValueError:
             print('Input must be a positive integer!')
-            return False
 
 
 
